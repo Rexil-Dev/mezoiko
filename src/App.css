@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Cinzel+Decorative:wght@400;700;900&family=Goldman:wght@400;700&family=Iceland&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Nabla&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tektur:wght@400..900&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap');
+
+* {
+  font-family: "Tektur", sans-serif;
+}
+
+/* Grille animée futuriste - Bleu brutal */
+.futuristic-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.4) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.4) 2px, transparent 2px);
+  background-size: 50px 50px;
+  animation: grid-move 20s linear infinite;
+}
+
+.grid-pattern-secondary {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(37, 99, 235, 0.3) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.3) 2px, transparent 2px);
+  background-size: 100px 100px;
+  animation: grid-move-reverse 25s linear infinite;
+}
+
+.grid-pattern-tertiary {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(29, 78, 216, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, 0.2) 1px, transparent 1px);
+  background-size: 150px 150px;
+  animation: grid-move 30s linear infinite;
+}
+
+@keyframes grid-move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+@keyframes grid-move-reverse {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-100px, -100px);
+  }
+}
+
+/* Effet de scanline - Bleu */
+.scanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(59, 130, 246, 0.05) 50%
+  );
+  background-size: 100% 4px;
+  animation: scanline-move 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Effets brutaux supplémentaires */
+.brutal-border {
+  border: 3px solid;
+  box-shadow: 
+    0 0 0 1px rgba(59, 130, 246, 0.3),
+    inset 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+.brutal-glow {
+  box-shadow: 
+    0 0 10px rgba(59, 130, 246, 0.5),
+    0 0 20px rgba(37, 99, 235, 0.3),
+    0 0 30px rgba(29, 78, 216, 0.2);
+}
+
+.text-brutal-shadow {
+  text-shadow: 
+    0 0 10px rgba(59, 130, 246, 0.8),
+    0 0 20px rgba(37, 99, 235, 0.6),
+    2px 2px 0 rgba(29, 78, 216, 0.8);
+}
+
+/* Bordures brutales - Coins doublés avec L superposés */
+.brutal-corner-cut {
+  border-radius: 0;
+  position: relative;
+  overflow: visible;
+}
+
+/* Coin haut-gauche extérieur - ressort de 8px */
+.brutal-corner-cut::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: -13px;
+  width: 36px;
+  height: 36px;
+  border-left: 2px solid rgb(59, 130, 246);
+  border-top: 2px solid rgb(59, 130, 246);
+  z-index: 50;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Coin bas-droite extérieur - ressort de 8px */
+.brutal-corner-cut::after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  right: -13px;
+  width: 36px;
+  height: 36px;
+  border-right: 2px solid rgb(59, 130, 246);
+  border-bottom: 2px solid rgb(59, 130, 246);
+  z-index: 50;
+  background: transparent;
+  pointer-events: none;
+}
+
+.brutal-corner-cut-reverse {
+  border-radius: 0;
+  position: relative;
+  overflow: visible;
+}
+
+/* Coin haut-droite extérieur - ressort de 8px */
+.brutal-corner-cut-reverse::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  width: 36px;
+  height: 36px;
+  border-right: 2px solid rgb(59, 130, 246);
+  border-top: 2px solid rgb(59, 130, 246);
+  z-index: 50;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Coin bas-gauche extérieur - ressort de 8px */
+.brutal-corner-cut-reverse::after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: -13px;
+  width: 36px;
+  height: 36px;
+  border-left: 2px solid rgb(59, 130, 246);
+  border-bottom: 2px solid rgb(59, 130, 246);
+  z-index: 50;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Double bordure brute avec coins coupés */
+.brutal-double-border {
+  position: relative;
+  border: 4px solid;
+  border-radius: 0;
+}
+
+.brutal-double-border::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 2px solid;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+/* Bordures avec coins en escalier */
+.brutal-stepped-corner {
+  clip-path: polygon(
+    12px 0%, 
+    100% 0%, 
+    100% calc(100% - 12px), 
+    calc(100% - 12px) 100%, 
+    0% 100%, 
+    0% 12px,
+    12px 12px,
+    12px 0%
+  );
+  border-radius: 0;
+}
+
+/* Effet de bordure en relief brutal */
+.brutal-inset-border {
+  box-shadow: 
+    inset 0 0 0 2px rgba(59, 130, 246, 0.4),
+    inset 0 0 0 4px rgba(15, 23, 42, 0.8),
+    0 0 0 4px rgba(59, 130, 246, 0.3),
+    0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+/* Coin brutal simple - remplace rounded */
+.brutal-no-radius {
+  border-radius: 0 !important;
+}
+
+@keyframes scanline-move {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+/* Masquer la scrollbar tout en gardant le scroll */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE et Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Curseur personnalisé */
+.custom-cursor {
+  cursor: none;
+}
+
+.custom-cursor * {
+  cursor: none;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: rgb(59, 130, 246);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+}
+
+.cursor-inner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgb(59, 130, 246);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease-out, height 0.3s ease-out, border-color 0.3s ease-out;
+}
+
+.cursor-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease-out, height 0.3s ease-out, border-color 0.3s ease-out;
+}
+
+/* État hover sur les boutons */
+.cursor-inner.hover {
+  width: 40px;
+  height: 40px;
+  border-color: rgb(34, 211, 238);
+}
+
+.cursor-outer.hover {
+  width: 70px;
+  height: 70px;
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.cursor-dot.hover {
+  transform: translate(-50%, -50%) scale(1.5);
+  background-color: rgb(34, 211, 238);
+}
